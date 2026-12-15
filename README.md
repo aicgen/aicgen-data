@@ -2,7 +2,7 @@
 
 This repository contains coding guidelines and best practices that power aicgen configurations.
 
-## Release 2.0.0 Stats
+## Release 2.1.0 Stats
 
 | Metric | Count |
 |--------|-------|
