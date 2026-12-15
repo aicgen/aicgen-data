@@ -66,7 +66,7 @@ Limits aicgen checks when generating (`aicgen init` prints a summary):
 - Codex: `AGENTS.md` under 32 KiB (hard limit).
 - Antigravity: rule files under 24,000 bytes (oversized guidelines are split into parts); every rule needs `trigger` frontmatter.
 - Agent Skills: `SKILL.md` body under 5,000 tokens and 500 lines; skill names up to 64 characters.
-- Language-agnostic guidelines are localized at generation time: fenced examples in a programming language other than the project's (and sections titled `Rust: ...`, `Python`, etc.) are removed. Language-neutral blocks (sql, bash, yaml, json, pseudocode) are kept, so tag code fences accurately.
+- Language-agnostic guidelines are localized at generation time: fenced examples in a programming language other than the project's languages (and sections titled `Rust: ...`, `Python`, etc.) are removed. A project can select several languages; examples for all of them are kept. Language-neutral blocks (sql, bash, yaml, json, pseudocode) are kept, so tag code fences accurately.
 - Always-on token budget by profile level: basic ~1,500, standard ~2,500, full ~4,000 (estimated at 4 characters per token).
 
 When writing guidelines:
@@ -140,6 +140,14 @@ my-guideline-id:
     - relevant-tag
 ```
 
+### Projects with several values
+
+A project can select several languages, architectures, project types and datasources, so every filter in a mapping is a list that is matched by **intersection**: the guideline applies when at least one of its values is among the project's selected values (or when the field is omitted). Consequences for authors:
+
+- Give each guideline the narrowest `languages` list that is true. A guideline listed for `python` only is scoped to Python files, even in a TypeScript + Python project; a guideline without `languages` is scoped to every selected language's files and its examples are kept for every selected language.
+- Tag code fences accurately: examples in a selected language are kept and the others are removed, so a mislabelled fence is kept or dropped for the wrong projects.
+- `other` (architecture), `unknown` (language) and `none` (datasource) mean "unspecified"; aicgen never combines them with other values, so do not list them next to real values.
+
 ### Mapping Fields
 
 | Field | Required | Description |
@@ -147,15 +155,19 @@ my-guideline-id:
 | `path` | Yes | Relative path to the guideline file |
 | `description` | Yes | One line, 40-280 characters, saying what the guideline covers and ending with `Use when ...`. Assistants read only this to decide whether to load the guideline, so name the concrete situations and keywords. No double quotes or backslashes. |
 | `category` | Yes | Display category (Language, Architecture, Testing, etc.) |
-| `languages` | No | Which languages this applies to. Omit for all languages |
+| `languages` | No | Which languages this applies to. Omit for all languages. Matches when it shares a value with the project's selected languages |
 | `levels` | No | Instruction levels: `basic`, `standard`, `full`. Omit for all |
-| `architectures` | No | Architecture types. Omit for all |
+| `architectures` | No | Architecture types. Omit for all. Matches when it shares a value with the project's selected architectures |
+| `datasources` | No | Datasource types (`sql`, `nosql`, `none`). Omit for all; used by the Database guidelines. Matches when it shares a value with the project's selected datasources |
 | `tags` | No | Search/organization tags |
 
 ### Available Values
 
 **Languages:**
 - `typescript`, `javascript`, `python`, `go`, `rust`, `java`, `csharp`, `ruby`, `dart`, `swift`, `kotlin`, `php`
+
+**Datasources:**
+- `sql`, `nosql`, `none` (`none` removes the whole Database category)
 
 **Levels:**
 - `basic` - Essential guidelines only
