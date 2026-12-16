@@ -1,10 +1,10 @@
-# /build [phase]
+# /acg-build [phase]
 
 **Purpose:** Execute the next (or a specified) phase of the current implementation plan, pausing between phases for review.
 
 ## When to use
 
-After `/plan`. Run once per phase until all phases are complete. Can also be used to re-execute a specific phase by passing its number.
+After `/acg-plan`. Run once per phase until all phases are complete. Can also be used to re-execute a specific phase by passing its number.
 
 ## Arguments
 
@@ -14,7 +14,7 @@ After `/plan`. Run once per phase until all phases are complete. Can also be use
 
 ## Pre-condition
 
-An active plan must exist in `docs/plans/`. If none is found, the assistant will prompt you to run `/plan` first and stop.
+An active plan must exist in `docs/plans/`. If none is found, the assistant will prompt you to run `/acg-plan` first and stop.
 
 ## Steps
 
@@ -35,4 +35,4 @@ An active plan must exist in `docs/plans/`. If none is found, the assistant will
 
 ## Next step
 
-After all phases are complete, run [`/check`](check.md) to verify the full implementation against the spec.
+After all phases are complete, run [`/acg-check`](check.md) to verify the full implementation against the spec.

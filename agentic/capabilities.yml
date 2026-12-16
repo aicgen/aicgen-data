@@ -21,12 +21,12 @@ assistants:
         docsUrl: https://docs.claude.com/en/docs/claude-code/memory
         limit: Keep the main file concise and reference detailed project files.
       - id: workflow-commands
-        output: .claude/commands/*.md
+        output: .claude/skills/acg-*/SKILL.md
         minLevel: standard
         stability: stable
         risk: guided
-        docsUrl: https://docs.claude.com/en/docs/claude-code/slash-commands
-        limit: Commands are reusable prompts, not enforcement.
+        docsUrl: https://docs.claude.com/en/docs/claude-code/skills
+        limit: Workflow skills are user-invoked (disable-model-invocation) as /acg-spec, /acg-ship, ...; the acg- prefix avoids clashes with built-in commands. They are prompts, not enforcement.
       - id: subagents
         output: .claude/agents/*.md
         minLevel: full
@@ -47,7 +47,7 @@ assistants:
         stability: stable
         risk: side-effecting
         docsUrl: https://docs.anthropic.com/en/docs/claude-code/hooks
-        limit: Hooks execute shell commands automatically. Do not use hooks to run full test suites; use /check for validation.
+        limit: Hooks execute shell commands automatically. Do not use hooks to run full test suites; use /acg-check for validation.
 
   copilot:
     displayName: GitHub Copilot
@@ -67,12 +67,12 @@ assistants:
         docsUrl: https://docs.github.com/en/copilot/concepts/prompting/response-customization
         limit: Use applyTo globs for relevance.
       - id: workflow-commands
-        output: .github/instructions/workflows.instructions.md
+        output: .github/skills/acg-*/SKILL.md
         minLevel: standard
         stability: stable
         risk: guided
-        docsUrl: https://docs.github.com/en/copilot/concepts/prompting/response-customization
-        limit: Workflow instructions are context, not guaranteed enforcement.
+        docsUrl: https://code.visualstudio.com/docs/copilot/customization/agent-skills
+        limit: Skills replace prompt files, which VS Code documents as deprecated. Workflow skills are user-invoked (disable-model-invocation) and are not enforcement.
       - id: prompt-files
         output: .github/prompts/*.prompt.md
         minLevel: standard
@@ -113,12 +113,12 @@ assistants:
         docsUrl: https://antigravity.google/docs/rules.md
         limit: Rule files need `trigger` frontmatter or they are silently discarded. 24,000 bytes per file; 20,000-token budget for always-on rules.
       - id: workflow-commands
-        output: .agents/workflows/*.md
+        output: .agents/skills/acg-*/SKILL.md
         minLevel: standard
         stability: stable
         risk: guided
-        docsUrl: https://antigravity.google/docs/rules.md
-        limit: Antigravity documents workflows as deprecated in favour of skills; they keep working. Limit 12,000 characters per file.
+        docsUrl: https://antigravity.google/docs/skills
+        limit: Antigravity deprecates workflows in favour of skills; each skill is also a slash command in the CLI.
       - id: plugins
         output: .agents/plugin templates
         minLevel: full
@@ -157,7 +157,7 @@ assistants:
         stability: stable
         risk: side-effecting
         docsUrl: https://developers.openai.com/codex/hooks
-        limit: Hooks require user trust review before they run. Do not use hooks to run full test suites; use /aicgen-check for validation.
+        limit: Hooks require user trust review before they run. Do not use hooks to run full test suites; use /acg-check for validation.
       - id: mcp-templates
         output: .aicgen/mcp/codex.md
         minLevel: full

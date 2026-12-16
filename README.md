@@ -48,7 +48,7 @@ Profile levels gate capability risk:
 - `standard`: reusable workflows, prompt files, and stable Codex SDLC skills.
 - `full`: focused agents, skills, safe lifecycle guardrail hooks, plugin packaging, and advanced documentation templates such as MCP.
 
-Test-suite execution is handled by the `/check` lifecycle command, not by generated hooks. Hook templates must not run full test suites automatically.
+Test-suite execution is handled by the `/acg-check` lifecycle command, not by generated hooks. Hook templates must not run full test suites automatically.
 
 ## Context Budgets
 

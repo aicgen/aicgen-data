@@ -1,14 +1,14 @@
-# /research
+# /acg-research
 
 **Purpose:** Analyze the active spec with internal codebase scanning and external web research, and prompt for infrastructure preference before planning begins.
 
 ## When to use
 
-After `/spec`, before `/plan`. This step surfaces codebase patterns, risks, and reference architectures that should inform the implementation plan.
+After `/acg-spec`, before `/acg-plan`. This step surfaces codebase patterns, risks, and reference architectures that should inform the implementation plan.
 
 ## Pre-condition
 
-An active spec must exist in `docs/specs/`. If none is found, the assistant will tell you to run `/spec` first and stop.
+An active spec must exist in `docs/specs/`. If none is found, the assistant will tell you to run `/acg-spec` first and stop.
 
 ## Steps
 
@@ -23,7 +23,7 @@ An active spec must exist in `docs/specs/`. If none is found, the assistant will
 5. Surface: recommended approaches, trade-offs, cost implications, reference links
 6. Suggest improvements or clarifications to the spec
 7. Append `## Research Findings` to the active spec file
-8. Prompt the user to run `/plan`
+8. Prompt the user to run `/acg-plan`
 
 ## Infrastructure preference
 
@@ -57,4 +57,4 @@ Appends a `## Research Findings` section to the active spec file:
 
 ## Next step
 
-Run [`/plan`](plan.md) to turn the refined spec into a phased implementation plan.
+Run [`/acg-plan`](plan.md) to turn the refined spec into a phased implementation plan.

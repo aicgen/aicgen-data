@@ -1,10 +1,10 @@
-# /plan
+# /acg-plan
 
 **Purpose:** Produce a phased, checkpoint-driven implementation plan based on the spec and research findings.
 
 ## When to use
 
-After `/research`. This step breaks the work into independently verifiable phases that `/build` will execute one at a time.
+After `/acg-research`. This step breaks the work into independently verifiable phases that `/acg-build` will execute one at a time.
 
 ## Pre-condition
 
@@ -19,7 +19,7 @@ An active spec with a `## Research Findings` section must exist in `docs/specs/`
 5. Identify risks and propose mitigations
 6. Create `docs/plans/` if it does not exist
 7. Save the plan to `docs/plans/{spec-name}.md`
-8. Confirm saved and prompt the user to run `/build`
+8. Confirm saved and prompt the user to run `/acg-build`
 
 ## Output
 
@@ -51,4 +51,4 @@ Creates `docs/plans/{spec-name}.md` with a phase-by-phase breakdown:
 
 ## Next step
 
-Run [`/build`](build.md) to execute the first phase of the plan.
+Run [`/acg-build`](build.md) to execute the first phase of the plan.

@@ -10,7 +10,7 @@ Gemini CLI is no longer an active generated target. Use Antigravity for Google-s
 - `standard`: basic output plus reusable workflows, commands, and prompt files.
 - `full`: standard output plus focused agents, skills, guardrail hooks, plugin packaging, and advanced integration templates such as MCP.
 
-Validation stays in the lifecycle commands: `/check` is responsible for running or asking for the relevant test suite. Generated hooks should never invoke full test suites automatically.
+Validation stays in the lifecycle commands: `/acg-check` is responsible for running or asking for the relevant test suite. Generated hooks should never invoke full test suites automatically.
 
 ## Risk Levels
 

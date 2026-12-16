@@ -1,4 +1,4 @@
-# /spec [name]
+# /acg-spec [name]
 
 **Purpose:** Capture the full specification for a feature or task before any code is written.
 
@@ -18,7 +18,7 @@ Run this at the very start of any non-trivial feature or task. It ensures the AI
 2. Gather: goal, user stories, acceptance criteria, constraints, and what is explicitly out of scope
 3. Create `docs/specs/` if it does not exist
 4. Save to `docs/specs/{name}.md`
-5. Confirm the file was saved and prompt the user to run `/research`
+5. Confirm the file was saved and prompt the user to run `/acg-research`
 
 ## Output
 
@@ -47,8 +47,8 @@ Creates `docs/specs/{name}.md` with this structure:
 
 - Be specific in acceptance criteria — vague criteria lead to vague implementations
 - Out-of-scope is as important as in-scope; it prevents scope creep
-- The more detail here, the better `/research` and `/plan` will be
+- The more detail here, the better `/acg-research` and `/acg-plan` will be
 
 ## Next step
 
-Run [`/research`](research.md) to analyze the spec against the codebase and find reference solutions.
+Run [`/acg-research`](research.md) to analyze the spec against the codebase and find reference solutions.
