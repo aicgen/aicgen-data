@@ -1,10 +1,10 @@
-# /check
+# /acg-check
 
 **Purpose:** Verify the current implementation against the active spec — tests, code review, and regression check.
 
 ## When to use
 
-After `/build` phases are complete. Can also be run at any point during development to check progress. Safe to run repeatedly.
+After `/acg-build` phases are complete. Can also be run at any point during development to check progress. Safe to run repeatedly.
 
 ## Steps
 
@@ -13,7 +13,7 @@ After `/build` phases are complete. Can also be run at any point during developm
 3. Review changed files against the spec's acceptance criteria — flag any gaps
 4. Check for regressions — unintended side effects in changed files
 5. Produce a structured report
-6. If all criteria are met and no regressions, prompt the user to run `/ship`
+6. If all criteria are met and no regressions, prompt the user to run `/acg-ship`
 
 ## Output
 
@@ -37,10 +37,10 @@ Inline structured report:
 
 ## Tips
 
-- Run `/check` early and often — not just at the end
-- Use it after each `/build` phase to catch issues while context is fresh
-- A clean `/check` report is the gate for running `/ship`
+- Run `/acg-check` early and often — not just at the end
+- Use it after each `/acg-build` phase to catch issues while context is fresh
+- A clean `/acg-check` report is the gate for running `/acg-ship`
 
 ## Next step
 
-If all criteria are met and no regressions: run [`/ship`](ship.md).
+If all criteria are met and no regressions: run [`/acg-ship`](ship.md).

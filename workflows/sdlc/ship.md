@@ -1,10 +1,10 @@
-# /ship
+# /acg-ship
 
 **Purpose:** Pre-flight wrap-up — verify everything is ready, then draft a PR description referencing the spec and plan.
 
 ## When to use
 
-After `/check` reports all acceptance criteria met and no regressions. This is the final step of the SDLC workflow.
+After `/acg-check` reports all acceptance criteria met and no regressions. This is the final step of the SDLC workflow.
 
 ## Steps
 
@@ -38,6 +38,6 @@ A complete PR description ready to paste or submit. If the user confirms, a comm
 
 ## Tips
 
-- Do not run `/ship` if `/check` found unresolved issues
+- Do not run `/acg-ship` if `/acg-check` found unresolved issues
 - The PR description links to `docs/specs/` and `docs/plans/` — reviewers can follow the full decision trail
 - The commit message follows conventional commits format (e.g. `feat: add {feature-name}`)

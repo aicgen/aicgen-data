@@ -5,47 +5,41 @@ aicgen injects a structured 6-command SDLC workflow into every generated assista
 ## The Flow
 
 ```
-/spec → /research → /plan → /build → /check → /ship
+/acg-spec → /acg-research → /acg-plan → /acg-build → /acg-check → /acg-ship
 ```
 
-For Codex, aicgen generates a project-local `aicgen-sdlc` plugin and exposes
-namespaced commands to avoid conflicts with built-in Codex commands:
+Every assistant uses the same namespaced names, so the commands never clash with built-in
+ones such as `/plan` or `/ship`. For Codex, aicgen also generates a project-local
+`aicgen-sdlc` plugin that exposes the same commands.
 
-```
-/aicgen-spec → /aicgen-research → /aicgen-plan → /aicgen-build → /aicgen-check → /aicgen-ship
-```
+The `## /spec` headings in `sdlc.md` are the source names; aicgen adds the `acg-` prefix when it
+generates the skills.
 
 | Step | Command | Output artifact |
 |------|---------|----------------|
-| 1 | [`/spec [name]`](sdlc/spec.md) | `docs/specs/{name}.md` |
-| 2 | [`/research`](sdlc/research.md) | Appends `## Research Findings` to spec |
-| 3 | [`/plan`](sdlc/plan.md) | `docs/plans/{name}.md` |
-| 4 | [`/build [phase?]`](sdlc/build.md) | Code changes |
-| 5 | [`/check`](sdlc/check.md) | Inline verification report |
-| 6 | [`/ship`](sdlc/ship.md) | PR description draft |
+| 1 | [`/acg-spec [name]`](sdlc/spec.md) | `docs/specs/{name}.md` |
+| 2 | [`/acg-research`](sdlc/research.md) | Appends `## Research Findings` to spec |
+| 3 | [`/acg-plan`](sdlc/plan.md) | `docs/plans/{name}.md` |
+| 4 | [`/acg-build [phase?]`](sdlc/build.md) | Code changes |
+| 5 | [`/acg-check`](sdlc/check.md) | Inline verification report |
+| 6 | [`/acg-ship`](sdlc/ship.md) | PR description draft |
 
 ## Commands
 
-- [/spec](sdlc/spec.md) — Capture feature requirements before writing any code
-- [/research](sdlc/research.md) — Codebase scan + web research + infrastructure preference
-- [/plan](sdlc/plan.md) — Phased, checkpoint-driven implementation plan
-- [/build](sdlc/build.md) — Execute plan phase by phase with review checkpoints
-- [/check](sdlc/check.md) — Verify implementation against spec and run tests
-- [/ship](sdlc/ship.md) — Pre-flight checks and PR description draft
+- [/acg-spec](sdlc/spec.md) — Capture feature requirements before writing any code
+- [/acg-research](sdlc/research.md) — Codebase scan + web research + infrastructure preference
+- [/acg-plan](sdlc/plan.md) — Phased, checkpoint-driven implementation plan
+- [/acg-build](sdlc/build.md) — Execute plan phase by phase with review checkpoints
+- [/acg-check](sdlc/check.md) — Verify implementation against spec and run tests
+- [/acg-ship](sdlc/ship.md) — Pre-flight checks and PR description draft
 
 ## Codex plugin commands
 
 When Codex is selected in `aicgen configure` or `aicgen init`, aicgen generates
 a project-local `aicgen-sdlc` plugin plus `.agents/plugins/marketplace.json`.
 Restart Codex from the generated project root, or add the marketplace manually,
-so Codex can load the plugin. Use the namespaced commands in Codex:
-
-- `/aicgen-spec` — aicgen `/spec`
-- `/aicgen-research` — aicgen `/research`
-- `/aicgen-plan` — aicgen `/plan`
-- `/aicgen-build` — aicgen `/build`
-- `/aicgen-check` — aicgen `/check`
-- `/aicgen-ship` — aicgen `/ship`
+so Codex can load the plugin. The plugin's skills use the same commands as every other
+assistant: `/acg-spec`, `/acg-research`, `/acg-plan`, `/acg-build`, `/acg-check` and `/acg-ship`.
 
 ## Output directory
 
@@ -63,9 +57,9 @@ docs/
 
 | Command | Pre-condition |
 |---------|--------------|
-| `/research` | Active spec in `docs/specs/` — prompts `/spec` if missing |
-| `/plan` | Active spec with `## Research Findings` — warns if research was skipped |
-| `/build` | Active plan in `docs/plans/` — prompts `/plan` if missing |
+| `/acg-research` | Active spec in `docs/specs/` — prompts `/acg-spec` if missing |
+| `/acg-plan` | Active spec with `## Research Findings` — warns if research was skipped |
+| `/acg-build` | Active plan in `docs/plans/` — prompts `/acg-plan` if missing |
 
 ## Source
 

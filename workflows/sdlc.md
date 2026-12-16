@@ -8,7 +8,7 @@ Capture the full specification for a feature or task before any code is written.
 2. Ask the user to describe: goal, user stories, acceptance criteria, constraints, and what is explicitly out of scope
 3. Create `docs/specs/` directory if it does not exist
 4. Save the gathered information to `docs/specs/{name}.md` using the template below
-5. Confirm the file was saved and prompt the user to run `/research`
+5. Confirm the file was saved and prompt the user to run `/acg-research`
 
 **Output template (`docs/specs/{name}.md`):**
 ```markdown
@@ -35,7 +35,7 @@ Capture the full specification for a feature or task before any code is written.
 ## /research
 Analyze the active spec with internal codebase scanning and external web research.
 
-**Pre-condition:** An active spec must exist in `docs/specs/` — if none is found, tell the user to run `/spec` first and stop.
+**Pre-condition:** An active spec must exist in `docs/specs/` — if none is found, tell the user to run `/acg-spec` first and stop.
 
 **Steps:**
 1. Read the most recently modified spec from `docs/specs/`
@@ -49,7 +49,7 @@ Analyze the active spec with internal codebase scanning and external web researc
 5. Surface: recommended approaches, trade-offs, cost implications, and links to reference material
 6. Suggest any improvements or clarifications to the spec based on findings
 7. Append a `## Research Findings` section to the active spec file containing: internal findings, web research summary, infrastructure recommendation (if applicable), and suggested spec improvements
-8. Prompt the user to run `/plan`
+8. Prompt the user to run `/acg-plan`
 
 ---
 
@@ -66,14 +66,14 @@ Produce a phased, checkpoint-driven implementation plan based on the spec and re
 5. Identify risks and propose mitigations
 6. Create `docs/plans/` directory if it does not exist
 7. Save the plan to `docs/plans/{spec-name}.md`
-8. Confirm the file was saved and prompt the user to run `/build`
+8. Confirm the file was saved and prompt the user to run `/acg-build`
 
 ---
 
 ## /build [phase]
 Execute the next (or a specified) phase of the current implementation plan.
 
-**Pre-condition:** An active plan must exist in `docs/plans/` — if none is found, tell the user to run `/plan` first and stop.
+**Pre-condition:** An active plan must exist in `docs/plans/` — if none is found, tell the user to run `/acg-plan` first and stop.
 
 **Steps:**
 1. Read the active plan from `docs/plans/`
@@ -100,7 +100,7 @@ Verify the current implementation against the active spec — tests, code review
    - ❌ Acceptance criteria not met (with details)
    - ⚠️ Potential regressions (with details)
    - 📋 Suggested fixes
-6. If all criteria are met and no regressions are found, prompt the user to run `/ship`
+6. If all criteria are met and no regressions are found, prompt the user to run `/acg-ship`
 
 ---
 
